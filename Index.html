@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PB Team | Event &amp; Printing Services</title>
+<meta name="description" content="PB Team - Organiser larian & pembekal perkhidmatan acara: sublimation printing, printing & truss rental, sewaan PA system & bekalan peralatan. Penyokong Pelikat Batik Run.">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --brand: #e94560;
+    --brand-dark: #c62f49;
+    --accent: #f6a821;
+    --soft: #faf6ef;
+    --paper: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--soft);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    background: var(--ink);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 1px; }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { color: #fff; text-decoration: none; font-size: .95rem; opacity: .85; }
+  .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+  .hero {
+    background: linear-gradient(135deg, var(--ink) 0%, #2d2d50 55%, #46355f 100%);
+    color: #fff;
+    padding: 84px 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(233,69,96,.28) 0%, transparent 70%);
+    top: -120px; right: -120px;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .tag {
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { max-width: 640px; opacity: .9; font-size: 1.05rem; margin-bottom: 28px; }
+  .btn {
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--brand-dark); }
+  .btn.ghost {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,.6);
+    margin-left: 10px;
+  }
+  .btn.ghost:hover { border-color: #fff; }
+
+  section { padding: 72px 0; }
+  .sec-label {
+    color: var(--brand);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: .8rem;
+    margin-bottom: 8px;
+  }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); margin-bottom: 14px; }
+  .sub { max-width: 640px; opacity: .75; margin-bottom: 40px; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 6px 24px rgba(26,26,46,.08);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,26,46,.14); }
+  .card .ico {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: inline-block;
+    background: var(--soft);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+  .card p { opacity: .8; font-size: .95rem; }
+
+  .event {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: #fff;
+  }
+  .event .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .event .sec-label { color: #ffd9e0; }
+  .event h2 { margin-bottom: 14px; }
+  .event p { opacity: .95; }
+  .event ul { list-style: none; margin-top: 18px; }
+  .event li { padding: 6px 0; display: flex; gap: 12px; align-items: flex-start; }
+  .event li::before { content: "★"; color: var(--accent); }
+
+  .contact {
+    background: var(--paper);
+    text-align: center;
+  }
+  .contact h2 { margin-bottom: 12px; }
+  .contact p { opacity: .8; margin-bottom: 30px; }
+  .socials { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    transition: all .2s;
+  }
+  .socials a:hover { background: var(--ink); color: #fff; }
+
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 26px 0;
+    font-size: .85rem;
+  }
+  footer span { color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .event .wrap { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .btn.ghost { margin-left: 0; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">PB<span>Team</span></div>
+    <div class="nav-links">
+      <a href="#services">Perkhidmatan</a>
+      <a href="#event">Pelikat Batik Run</a>
+      <a href="#contact">Hubungi Kami</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Event &amp; Printing Services</span>
+    <h1>Larian dianjurkan. <em>Segala keperluan</em> acara kami uruskan.</h1>
+    <p>PB Team ialah rakan kongsi anda untuk sebarang acara &amp; larian &mdash; dari perancangan hingga pelaksanaan. Kami sediakan peralatan, percetakan &amp; penyediaan perkhidmatan secara one-stop.</p>
+    <a href="#services" class="btn">Lihat Perkhidmatan</a>
+    <a href="#event" class="btn ghost">Tentang Pelikat Batik Run</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <span class="sec-label">One-Stop Provider</span>
+    <h2>Perkhidmatan Kami</h2>
+    <p class="sub">Semua keperluan acara anda tersedia dalam satu tempat. Hubungi kami untuk sebut harga mengikut keperluan anda.</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="ico">🖨️</span>
+        <h3>Sublimation Printing</h3>
+        <p>Cetakan sublimasi berkualiti tinggi &mdash; jersi larian, baju acara, hadiah &amp; merchandise custom.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🏗️</span>
+        <h3>Printing &amp; Truss Rental</h3>
+        <p>Backdrop, banner &amp; sewaan truss untuk pentas, fotografi dan zon VIP acara anda.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🔊</span>
+        <h3>Sewaan PA System</h3>
+        <p>Sistem audio profesional untuk majlis, larian &amp; konsert &mdash; bunyi jelas, liputan luas.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📦</span>
+        <h3>Bekalan Peralatan</h3>
+        <p>Pembekalan lengkap peralatan acara &mdash; dari signage, gerai sehinggalah keperluan logistik larian.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="event" id="event">
+  <div class="wrap">
+    <div>
+      <span class="sec-label">Event Kami</span>
+      <h2>Pelikat Batik Run</h2>
+      <p>Larian bertemakan batik &amp; kain pelikat yang menggabungkan sukan, budaya dan semangat komuniti. PB Team komited menyediakan perkhidmatan terbaik bagi memastikan setiap acara berjalan lancar &amp; berjaya.</p>
+      <ul>
+        <li>Jersi &amp; merchandise custom bermotif batik</li>
+        <li>Percetakan &amp; pemasangan di lokasi</li>
+        <li>Sistem audio &amp; pentas lengkap</li>
+        <li>Bekalan peralatan larian yang lengkap</li>
+      </ul>
+    </div>
+    <div class="card" style="color:var(--ink)">
+      <h3 style="color:var(--brand)">Berminat untuk menjadi sebahagian?</h3>
+      <p>Hubungi kami untuk sebut harga atau maklumat lanjut. Kami sedia membantu anda menggerakkan sebarang acara!</p>
+      <a href="#contact" class="btn" style="margin-top:16px">Hubungi Kami</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="sec-label">Mari Berbincang</span>
+    <h2>Hubungi PB Team</h2>
+    <p>Untuk sebarang pertanyaan &amp; sebut harga, ikuti kami atau hubungi kami sekarang.</p>
+    <div class="socials">
+      <a href="#" rel="noopener">📘 Facebook</a>
+      <a href="#" rel="noopener">🎵 TikTok</a>
+      <a href="#" rel="noopener">📞 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> PB Team &mdash; Event, Printing &amp; Equipment Services.</div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
